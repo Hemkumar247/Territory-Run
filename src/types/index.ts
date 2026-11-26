@@ -41,6 +41,7 @@ export interface Territory {
 }
 
 export interface Session {
+  id?: string;
   uid: string;
   startTime: Date | { toDate: () => Date } | number | string | null | undefined; // Firestore Timestamp
   endTime: Date | { toDate: () => Date } | number | string | null | undefined; // Firestore Timestamp

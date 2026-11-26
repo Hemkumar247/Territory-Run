@@ -6,7 +6,7 @@
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { FirebaseProvider, useFirebase } from './components/FirebaseProvider';
 import { AuthScreen } from './components/AuthScreen';
-import { MapScreen } from './components/MapScreen';
+import { HomeScreen } from './components/HomeScreen';
 import { OfflineIndicator } from './components/OfflineIndicator';
 
 function Main() {
@@ -26,7 +26,7 @@ function Main() {
 
   return (
     <>
-      <MapScreen />
+      <HomeScreen />
     </>
   );
 }

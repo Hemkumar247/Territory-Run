@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider } from 'firebase/auth';
+import { getAuth, GoogleAuthProvider, setPersistence, browserLocalPersistence } from 'firebase/auth';
 import {
   getFirestore,
   initializeFirestore,
@@ -27,4 +27,16 @@ export const db = (() => {
 })();
 
 export const auth = getAuth(app);
+
+// Disable app verification (reCAPTCHA/Turnstile) for development
+// This prevents "cannot access GT before initialization" errors
+if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
+  // @ts-ignore - internal property for testing
+  auth._canInitEmulator = true;
+  // Disable reCAPTCHA for development
+  if (auth.settings) {
+    auth.settings.appVerificationDisabledForTesting = true;
+  }
+}
+
 export const googleProvider = new GoogleAuthProvider();

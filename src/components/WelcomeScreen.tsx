@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { User } from '../types';
 import { getUserRank } from '../lib/ranks';
 import { Flag, Trophy, Flame, ChevronRight, Map, Activity, Crosshair, Zap } from 'lucide-react';

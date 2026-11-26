@@ -155,10 +155,22 @@ export function MapScreen() {
   const [saveError, setSaveError] = useState<string | null>(null);
   const [showSummary, setShowSummary] = useState(false);
   const [activeTab, setActiveTab] = useState<'map' | 'leaderboard' | 'history' | 'profile' | 'settings' | 'social'>('map');
-  const [showWelcome, setShowWelcome] = useState(() => {
-    return !sessionStorage.getItem('welcomeShown');
-  });
+  const [showWelcome, setShowWelcome] = useState(false);
   const [forceTutorial, setForceTutorial] = useState(false);
+
+  // Compute onboarding state once userProfile is loaded
+  useEffect(() => {
+    if (!userProfile) return;
+    const hasCompletedOnboarding = localStorage.getItem('territoryOnboardingCompleted') === 'true';
+    const hasShownWelcomeSession = sessionStorage.getItem('welcomeShown');
+    const isNewUser = userProfile.totalRuns === 0 && userProfile.totalDistance === 0;
+    // Show onboarding for new users who haven't completed it, otherwise check for welcome
+    if (isNewUser && !hasCompletedOnboarding) {
+      setShowWelcome(true);
+    } else if (!hasShownWelcomeSession) {
+      setShowWelcome(true);
+    }
+  }, [userProfile]);
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [summaryData, setSummaryData] = useState({ distance: 0, area: 0, streak: 0 });
   const [activeNotification, setActiveNotification] = useState<AppNotification | null>(null);
@@ -269,7 +281,10 @@ export function MapScreen() {
 
   const handleCloseWelcome = () => {
     sessionStorage.setItem('welcomeShown', 'true');
+    // Also mark onboarding as completed in localStorage so it persists across sessions
+    localStorage.setItem('territoryOnboardingCompleted', 'true');
     setShowWelcome(false);
+    setForceTutorial(false);
   };
 
   useEffect(() => {
@@ -1270,7 +1285,7 @@ export function MapScreen() {
       {/* Welcome Modal / Onboarding */}
       {showWelcome && userProfile && (
         (forceTutorial || (userProfile.totalRuns === 0 && userProfile.totalDistance === 0)) ? (
-          <OnboardingScreen onComplete={() => { handleCloseWelcome(); setForceTutorial(false); }} />
+          <OnboardingScreen onComplete={handleCloseWelcome} />
         ) : (
           <WelcomeScreen user={userProfile} onClose={handleCloseWelcome} />
         )

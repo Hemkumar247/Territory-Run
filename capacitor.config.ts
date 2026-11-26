@@ -55,7 +55,7 @@ const config: CapacitorConfig = {
     backgroundColor: '#080B12',
     allowMixedContent: false,
     captureInput: true,
-    webContentsDebuggingEnabled: false,
+    webContentsDebuggingEnabled: true,
   },
 };
 
